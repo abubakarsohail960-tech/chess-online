@@ -1,0 +1,18 @@
+{
+  "name": "chess-online",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
+    "dev:client": "npm --workspace=client run dev",
+    "dev:server": "npm --workspace=server run start",
+    "build": "npm --workspace=client run build",
+    "test": "node tests/game.test.js",
+    "test:socket": "node tests/socket.test.js",
+    "vercel-build": "npm run build",
+    "start": "cd server && NODE_ENV=production npm start"
+  }
+}
