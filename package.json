@@ -1,6 +1,9 @@
 {
   "name": "chess-online",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "workspaces": [
     "client",
     "server"
@@ -13,6 +16,6 @@
     "test": "node tests/game.test.js",
     "test:socket": "node tests/socket.test.js",
     "vercel-build": "npm run build",
-    "start": "cd server && NODE_ENV=production npm start"
+    "start": "node server/index.js"
   }
 }

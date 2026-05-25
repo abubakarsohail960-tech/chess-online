@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react'
 import io from 'socket.io-client'
 import Game from './Game'
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000'
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  (import.meta.env.PROD ? window.location.origin : 'http://localhost:4000')
 let socket = null
 
 export default function App() {

@@ -4,6 +4,7 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
 const https = require('https');
 
@@ -119,7 +120,8 @@ app.get('/auth/github/callback', async (req, res) => {
   }
 })
 
-if (process.env.NODE_ENV === 'production') {
+const hasClientBuild = fs.existsSync(path.join(clientBuildPath, 'index.html'));
+if (process.env.NODE_ENV === 'production' && hasClientBuild) {
   app.use(express.static(clientBuildPath));
   app.get('*', (req, res) => {
     res.sendFile(path.join(clientBuildPath, 'index.html'));
